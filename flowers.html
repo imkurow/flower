@@ -1,0 +1,2625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pastel Garden – Blooming Flowers</title>
+  <style>
+    *,
+    *::after,
+    *::before {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    /* test */
+    :root {
+      --dark-color: #fde4ef;
+      --stem: #5aaa5a;
+      --stem-2: #7acc7a;
+      --stem-3: #3a8a3a;
+    }
+
+    body {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #fff0f7 0%, #ffd6e8 55%, #ffb8d2 100%);
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    /* ── Sky overlay ── */
+    .night {
+      position: fixed;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 100%;
+      filter: blur(0.1vmin);
+      background-image:
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 255, 255, 0.65) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 20% 30%, rgba(255, 210, 230, 0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(255, 200, 220, 0.30) 0%, transparent 60%),
+        linear-gradient(180deg, #fff0f7 0%, #ffd6e8 55%, #ffb8d2 100%);
+    }
+
+    /* ── Falling petals ── */
+    .petal {
+      position: fixed;
+      top: -4vmin;
+      border-radius: 70% 30% 60% 40% / 60% 40% 60% 40%;
+      opacity: 0;
+      pointer-events: none;
+      animation: petal-fall ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .petal:nth-child(odd) {
+      background: rgba(255, 180, 210, 0.75);
+    }
+
+    .petal:nth-child(even) {
+      background: rgba(255, 240, 248, 0.80);
+    }
+
+    .petal--1 {
+      left: 5%;
+      width: 1.4vmin;
+      height: 1.8vmin;
+      animation-duration: 9s;
+      animation-delay: 0s;
+    }
+
+    .petal--2 {
+      left: 12%;
+      width: 1.8vmin;
+      height: 2.2vmin;
+      animation-duration: 11s;
+      animation-delay: 1.5s;
+    }
+
+    .petal--3 {
+      left: 20%;
+      width: 1.2vmin;
+      height: 1.6vmin;
+      animation-duration: 8s;
+      animation-delay: 3s;
+    }
+
+    .petal--4 {
+      left: 30%;
+      width: 2.0vmin;
+      height: 2.4vmin;
+      animation-duration: 13s;
+      animation-delay: 0.8s;
+    }
+
+    .petal--5 {
+      left: 42%;
+      width: 1.5vmin;
+      height: 1.9vmin;
+      animation-duration: 10s;
+      animation-delay: 2.2s;
+    }
+
+    .petal--6 {
+      left: 55%;
+      width: 1.3vmin;
+      height: 1.7vmin;
+      animation-duration: 9s;
+      animation-delay: 4s;
+    }
+
+    .petal--7 {
+      left: 65%;
+      width: 1.8vmin;
+      height: 2.2vmin;
+      animation-duration: 12s;
+      animation-delay: 1s;
+    }
+
+    .petal--8 {
+      left: 75%;
+      width: 1.2vmin;
+      height: 1.5vmin;
+      animation-duration: 7s;
+      animation-delay: 3.5s;
+    }
+
+    .petal--9 {
+      left: 85%;
+      width: 2.2vmin;
+      height: 2.6vmin;
+      animation-duration: 14s;
+      animation-delay: 0.3s;
+    }
+
+    .petal--10 {
+      left: 93%;
+      width: 1.4vmin;
+      height: 1.8vmin;
+      animation-duration: 10s;
+      animation-delay: 5s;
+    }
+
+    .petal--11 {
+      left: 48%;
+      width: 1.0vmin;
+      height: 1.3vmin;
+      animation-duration: 8s;
+      animation-delay: 6s;
+    }
+
+    .petal--12 {
+      left: 38%;
+      width: 1.6vmin;
+      height: 2.0vmin;
+      animation-duration: 11s;
+      animation-delay: 7s;
+    }
+
+    @keyframes petal-fall {
+      0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) translateX(0);
+      }
+
+      8% {
+        opacity: 0.8;
+      }
+
+      50% {
+        opacity: 0.7;
+        transform: translateY(52vh) rotate(270deg) translateX(5vmin);
+      }
+
+      85% {
+        opacity: 0.5;
+        transform: translateY(90vh) rotate(480deg) translateX(10vmin);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(108vh) rotate(560deg) translateX(8vmin);
+      }
+    }
+
+    /* ── Main flowers container ── */
+    .flowers {
+      position: relative;
+      transform: scale(0.9);
+      transform-origin: bottom center;
+    }
+
+    /* ── Flower base ── */
+    .flower {
+      position: absolute;
+      bottom: 10vmin;
+      transform-origin: bottom center;
+      z-index: 10;
+      --fl-speed: 0.8s;
+      will-change: transform;
+    }
+
+    /* Flower 1 – White Tulip (center) */
+    .flower--1 {
+      animation: moving-flower-1 6s ease-in-out infinite;
+    }
+
+    .flower--1 .flower__line {
+      height: 70vmin;
+      animation-delay: 0.3s;
+    }
+
+    .flower--1 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 1.6s backwards;
+    }
+
+    .flower--1 .flower__line__leaf--2 {
+      animation: blooming-leaf-right var(--fl-speed) 1.4s backwards;
+    }
+
+    .flower--1 .flower__line__leaf--3 {
+      animation: blooming-leaf-left var(--fl-speed) 1.2s backwards;
+    }
+
+    .flower--1 .flower__line__leaf--4 {
+      animation: blooming-leaf-left var(--fl-speed) 1.0s backwards;
+    }
+
+    .flower--1 .flower__line__leaf--5 {
+      animation: blooming-leaf-right var(--fl-speed) 1.8s backwards;
+    }
+
+    .flower--1 .flower__line__leaf--6 {
+      animation: blooming-leaf-left var(--fl-speed) 2.0s backwards;
+    }
+
+    /* Flower 2 – Pink Rose (right) */
+    .flower--2 {
+      left: 50%;
+      transform: rotate(20deg);
+      animation: moving-flower-2 6s ease-in-out infinite;
+    }
+
+    .flower--2 .flower__line {
+      height: 60vmin;
+      animation-delay: 0.6s;
+    }
+
+    .flower--2 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 1.9s backwards;
+    }
+
+    .flower--2 .flower__line__leaf--2 {
+      animation: blooming-leaf-right var(--fl-speed) 1.7s backwards;
+    }
+
+    .flower--2 .flower__line__leaf--3 {
+      animation: blooming-leaf-left var(--fl-speed) 1.5s backwards;
+    }
+
+    .flower--2 .flower__line__leaf--4 {
+      animation: blooming-leaf-left var(--fl-speed) 1.3s backwards;
+    }
+
+    /* Flower 3 – White Tulip (left) */
+    .flower--3 {
+      left: 50%;
+      transform: rotate(-15deg);
+      animation: moving-flower-3 6s ease-in-out infinite;
+    }
+
+    .flower--3 .flower__line {
+      animation-delay: 0.9s;
+    }
+
+    .flower--3 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 2.5s backwards;
+    }
+
+    .flower--3 .flower__line__leaf--2 {
+      animation: blooming-leaf-right var(--fl-speed) 2.3s backwards;
+    }
+
+    .flower--3 .flower__line__leaf--3 {
+      animation: blooming-leaf-left var(--fl-speed) 2.1s backwards;
+    }
+
+    .flower--3 .flower__line__leaf--4 {
+      animation: blooming-leaf-left var(--fl-speed) 1.9s backwards;
+    }
+
+    /* ── New flower positioning (4-12) ── */
+
+    /* flower--4: white tulip, far left */
+    .flower--4 {
+      left: -50vmin;
+      transform: rotate(-8deg);
+      animation: moving-flower-1 7s ease-in-out infinite;
+    }
+
+    .flower--4 .flower__line {
+      height: 58vmin;
+      animation-delay: 0.4s;
+    }
+
+    .flower--4 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 1.8s backwards;
+    }
+
+    .flower--4 .flower__line__leaf--2 {
+      animation: blooming-leaf-left var(--fl-speed) 1.5s backwards;
+    }
+
+    .flower--4 .flower__line__leaf--3 {
+      animation: blooming-leaf-right var(--fl-speed) 1.3s backwards;
+    }
+
+    .flower--4 .flower__line__leaf--4 {
+      animation: blooming-leaf-left var(--fl-speed) 1.1s backwards;
+    }
+
+    .flower--4 .flower__leafs {
+      animation-delay: 1.3s;
+    }
+
+    /* flower--5: pink rose, left-center */
+    .flower--5 {
+      left: -30vmin;
+      transform: rotate(6deg);
+      animation: moving-flower-3 5.5s ease-in-out infinite;
+    }
+
+    .flower--5 .flower__line {
+      height: 52vmin;
+      animation-delay: 0.5s;
+    }
+
+    .flower--5 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 2.0s backwards;
+    }
+
+    .flower--5 .flower__line__leaf--2 {
+      animation: blooming-leaf-left var(--fl-speed) 1.7s backwards;
+    }
+
+    .flower--5 .flower__leafs {
+      animation-delay: 1.6s;
+    }
+
+    /* flower--6: white tulip, slightly left */
+    .flower--6 {
+      left: -14vmin;
+      transform: rotate(-4deg);
+      animation: moving-flower-2 6.5s ease-in-out infinite;
+    }
+
+    .flower--6 .flower__line {
+      height: 68vmin;
+      animation-delay: 0.7s;
+    }
+
+    .flower--6 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 1.5s backwards;
+    }
+
+    .flower--6 .flower__line__leaf--2 {
+      animation: blooming-leaf-left var(--fl-speed) 1.3s backwards;
+    }
+
+    .flower--6 .flower__line__leaf--3 {
+      animation: blooming-leaf-right var(--fl-speed) 2.2s backwards;
+    }
+
+    .flower--6 .flower__line__leaf--4 {
+      animation: blooming-leaf-left var(--fl-speed) 2.0s backwards;
+    }
+
+    .flower--6 .flower__leafs {
+      animation-delay: 0.9s;
+    }
+
+    /* flower--7: pink rose, slightly right */
+    .flower--7 {
+      left: 20vmin;
+      transform: rotate(10deg);
+      animation: moving-flower-1 5.8s ease-in-out infinite;
+    }
+
+    .flower--7 .flower__line {
+      height: 56vmin;
+      animation-delay: 0.3s;
+    }
+
+    .flower--7 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 1.6s backwards;
+    }
+
+    .flower--7 .flower__line__leaf--2 {
+      animation: blooming-leaf-left var(--fl-speed) 1.4s backwards;
+    }
+
+    .flower--7 .flower__leafs {
+      animation-delay: 2.0s;
+    }
+
+    /* flower--8: white tulip, right-center */
+    .flower--8 {
+      left: 36vmin;
+      transform: rotate(-12deg);
+      animation: moving-flower-3 7s ease-in-out infinite;
+    }
+
+    .flower--8 .flower__line {
+      height: 63vmin;
+      animation-delay: 0.8s;
+    }
+
+    .flower--8 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 2.4s backwards;
+    }
+
+    .flower--8 .flower__line__leaf--2 {
+      animation: blooming-leaf-left var(--fl-speed) 2.1s backwards;
+    }
+
+    .flower--8 .flower__line__leaf--3 {
+      animation: blooming-leaf-right var(--fl-speed) 1.8s backwards;
+    }
+
+    .flower--8 .flower__line__leaf--4 {
+      animation: blooming-leaf-left var(--fl-speed) 1.6s backwards;
+    }
+
+    .flower--8 .flower__leafs {
+      animation-delay: 1.2s;
+    }
+
+    /* flower--9: pink rose, far right */
+    .flower--9 {
+      left: 55vmin;
+      transform: rotate(22deg);
+      animation: moving-flower-2 6s ease-in-out infinite;
+    }
+
+    .flower--9 .flower__line {
+      height: 50vmin;
+      animation-delay: 0.6s;
+    }
+
+    .flower--9 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 1.7s backwards;
+    }
+
+    .flower--9 .flower__line__leaf--2 {
+      animation: blooming-leaf-left var(--fl-speed) 1.5s backwards;
+    }
+
+    .flower--9 .flower__leafs {
+      animation-delay: 1.8s;
+    }
+
+    /* flower--10: white tulip, far right background (smaller, slightly blurred) */
+    .flower--10 {
+      left: 72vmin;
+      transform: rotate(-7deg);
+      animation: moving-flower-1 7.5s ease-in-out infinite;
+      filter: blur(0.15vmin);
+      opacity: 0.85;
+    }
+
+    .flower--10 .flower__line {
+      height: 47vmin;
+      animation-delay: 1.0s;
+    }
+
+    .flower--10 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 2.6s backwards;
+    }
+
+    .flower--10 .flower__line__leaf--2 {
+      animation: blooming-leaf-left var(--fl-speed) 2.3s backwards;
+    }
+
+    .flower--10 .flower__leafs {
+      animation-delay: 2.2s;
+    }
+
+    /* flower--11: pink rose, far left background */
+    .flower--11 {
+      left: -70vmin;
+      transform: rotate(14deg);
+      animation: moving-flower-3 6.5s ease-in-out infinite;
+      filter: blur(0.15vmin);
+      opacity: 0.82;
+    }
+
+    .flower--11 .flower__line {
+      height: 44vmin;
+      animation-delay: 0.9s;
+    }
+
+    .flower--11 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 2.2s backwards;
+    }
+
+    .flower--11 .flower__line__leaf--2 {
+      animation: blooming-leaf-left var(--fl-speed) 2.0s backwards;
+    }
+
+    .flower--11 .flower__leafs {
+      animation-delay: 2.5s;
+    }
+
+    /* flower--12: white tulip, extra far left background */
+    .flower--12 {
+      left: -86vmin;
+      transform: rotate(-6deg);
+      animation: moving-flower-2 6.2s ease-in-out infinite;
+      filter: blur(0.25vmin);
+      opacity: 0.7;
+    }
+
+    .flower--12 .flower__line {
+      height: 42vmin;
+      animation-delay: 1.2s;
+    }
+
+    .flower--12 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 2.8s backwards;
+    }
+
+    .flower--12 .flower__line__leaf--2 {
+      animation: blooming-leaf-left var(--fl-speed) 2.5s backwards;
+    }
+
+    .flower--12 .flower__leafs {
+      animation-delay: 2.8s;
+    }
+
+    /* ── Petal head container ── */
+    .flower__leafs {
+      position: relative;
+      animation: blooming-flower 2s backwards;
+    }
+
+    .flower__leafs--1 {
+      animation-delay: 1.1s;
+    }
+
+    .flower__leafs--2 {
+      animation-delay: 1.4s;
+    }
+
+    .flower__leafs--3 {
+      animation-delay: 1.7s;
+    }
+
+    /* soft glow behind flower head */
+    .flower__leafs::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -100%);
+      width: 12vmin;
+      height: 12vmin;
+      background-color: rgba(255, 182, 210, 0.55);
+      filter: blur(7vmin);
+    }
+
+    /* ── TULIP petals (flower 1 & 3) ── */
+    .flower__leaf {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 8vmin;
+      height: 12vmin;
+      border-radius: 48% 52% 32% 68% / 62% 60% 40% 38%;
+      transform-origin: bottom center;
+      opacity: 0.93;
+      box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.7);
+    }
+
+    /* Tulip petals – white / cream */
+    .flower--1 .flower__leaf,
+    .flower--3 .flower__leaf,
+    .flower--4 .flower__leaf,
+    .flower--6 .flower__leaf,
+    .flower--8 .flower__leaf,
+    .flower--10 .flower__leaf,
+    .flower--12 .flower__leaf {
+      background-color: #fff5f8;
+      background-image: linear-gradient(160deg, #ffffff 20%, #ffe4ef 70%, #ffc8dc 100%);
+    }
+
+    /* Rose petals – pink */
+    .flower--2 .flower__leaf,
+    .flower--5 .flower__leaf,
+    .flower--7 .flower__leaf,
+    .flower--9 .flower__leaf,
+    .flower--11 .flower__leaf {
+      background-color: #ff8fab;
+      background-image: linear-gradient(160deg, #ffb3c6 20%, #ff7096 60%, #d44070 100%);
+      border-radius: 54% 46% 48% 52% / 55% 52% 48% 55%;
+      height: 10vmin;
+    }
+
+    .flower__leaf--1 {
+      transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg);
+    }
+
+    .flower__leaf--2 {
+      transform: translate(-50%, -4%) rotateX(40deg);
+    }
+
+    .flower__leaf--3 {
+      transform: translate(-90%, 0%) rotateY(45deg) rotateX(50deg);
+    }
+
+    .flower__leaf--4 {
+      width: 8vmin;
+      height: 8vmin;
+      transform-origin: bottom left;
+      border-radius: 4vmin 10vmin 4vmin 4vmin;
+      transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
+      z-index: 1;
+      opacity: 0.85;
+    }
+
+    .flower--1 .flower__leaf--4,
+    .flower--3 .flower__leaf--4,
+    .flower--4 .flower__leaf--4,
+    .flower--6 .flower__leaf--4,
+    .flower--8 .flower__leaf--4,
+    .flower--10 .flower__leaf--4,
+    .flower--12 .flower__leaf--4 {
+      background-image: linear-gradient(to top, #ffc8dc, #fff5f8);
+    }
+
+    .flower--2 .flower__leaf--4,
+    .flower--5 .flower__leaf--4,
+    .flower--7 .flower__leaf--4,
+    .flower--9 .flower__leaf--4,
+    .flower--11 .flower__leaf--4 {
+      background-image: linear-gradient(to top, #b83060, #ff8fab);
+    }
+
+    /* ── Flower centers ── */
+    .flower__white-circle {
+      position: absolute;
+      left: -3.5vmin;
+      top: -3vmin;
+      width: 9vmin;
+      height: 4vmin;
+      border-radius: 50%;
+    }
+
+    /* Tulip center – soft yellow stamen */
+    .flower--1 .flower__white-circle,
+    .flower--3 .flower__white-circle,
+    .flower--4 .flower__white-circle,
+    .flower--6 .flower__white-circle,
+    .flower--8 .flower__white-circle,
+    .flower--10 .flower__white-circle,
+    .flower--12 .flower__white-circle {
+      background: linear-gradient(to bottom, #fffde4, #ffe090);
+    }
+
+    /* Rose center – golden */
+    .flower--2 .flower__white-circle,
+    .flower--5 .flower__white-circle,
+    .flower--7 .flower__white-circle,
+    .flower--9 .flower__white-circle,
+    .flower--11 .flower__white-circle {
+      background: linear-gradient(to bottom, #fff3b0, #ffc830);
+    }
+
+    .flower__white-circle::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 45%;
+      transform: translate(-50%, -50%);
+      width: 55%;
+      height: 55%;
+      border-radius: inherit;
+      background: radial-gradient(circle, #ffee70 30%, #ffbb20 100%);
+    }
+
+    /* ── Light particles ── */
+    .flower__light {
+      position: absolute;
+      bottom: 0;
+      width: 1vmin;
+      height: 1vmin;
+      border-radius: 50%;
+      filter: blur(0.2vmin);
+      animation: light-ans 5s ease-in-out infinite backwards;
+      will-change: transform, opacity;
+    }
+
+    .flower__light:nth-child(odd) {
+      background-color: #ffb3c8;
+    }
+
+    .flower__light:nth-child(even) {
+      background-color: #ffe4a0;
+    }
+
+    .flower__light--1 {
+      left: -2vmin;
+      animation-delay: 1.0s;
+    }
+
+    .flower__light--2 {
+      left: 3vmin;
+      animation-delay: 0.5s;
+    }
+
+    .flower__light--3 {
+      left: -6vmin;
+      animation-delay: 0.3s;
+    }
+
+    .flower__light--4 {
+      left: 6vmin;
+      animation-delay: 0.9s;
+    }
+
+    .flower__light--5 {
+      left: -1vmin;
+      animation-delay: 1.5s;
+    }
+
+    .flower__light--6 {
+      left: -4vmin;
+      animation-delay: 3.0s;
+    }
+
+    .flower__light--7 {
+      left: 3vmin;
+      animation-delay: 2.0s;
+    }
+
+    .flower__light--8 {
+      left: -6vmin;
+      animation-delay: 3.5s;
+    }
+
+    /* ── Stem ── */
+    .flower__line {
+      height: 55vmin;
+      width: 1.5vmin;
+      background-image:
+        linear-gradient(to left, rgba(0, 0, 0, 0.08), transparent, rgba(255, 255, 255, 0.25)),
+        linear-gradient(to top, transparent 5%, var(--stem-3) 20%, var(--stem) 60%, var(--stem-2));
+      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.15);
+      animation: grow-flower-tree 4s backwards;
+    }
+
+    /* Stem side-leaves */
+    .flower__line__leaf {
+      --w: 7vmin;
+      --h: calc(var(--w) + 2vmin);
+      position: absolute;
+      top: 20%;
+      left: 90%;
+      width: var(--w);
+      height: var(--h);
+      border-top-right-radius: var(--h);
+      border-bottom-left-radius: var(--h);
+      background-image: linear-gradient(to top, rgba(58, 138, 58, 0.35), var(--stem-2));
+    }
+
+    .flower__line__leaf--1 {
+      transform: rotate(70deg) rotateY(30deg);
+    }
+
+    .flower__line__leaf--2 {
+      top: 45%;
+      transform: rotate(70deg) rotateY(30deg);
+    }
+
+    .flower__line__leaf--3,
+    .flower__line__leaf--4,
+    .flower__line__leaf--6 {
+      border-top-right-radius: 0;
+      border-bottom-left-radius: 0;
+      border-top-left-radius: var(--h);
+      border-bottom-right-radius: var(--h);
+      left: -460%;
+      top: 12%;
+      transform: rotate(-70deg) rotateY(30deg);
+    }
+
+    .flower__line__leaf--4 {
+      top: 40%;
+    }
+
+    .flower__line__leaf--5 {
+      top: 0;
+      transform-origin: left;
+      transform: rotate(70deg) rotateY(30deg) scale(0.6);
+    }
+
+    .flower__line__leaf--6 {
+      top: -2%;
+      left: -450%;
+      transform-origin: right;
+      transform: rotate(-70deg) rotateY(30deg) scale(0.6);
+    }
+
+    /* ── Grass ── */
+    .flower__grass {
+      --c: var(--stem);
+      --line-w: 1.5vmin;
+      position: absolute;
+      bottom: 12vmin;
+      left: -7vmin;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      z-index: 20;
+      transform-origin: bottom center;
+      transform: rotate(-48deg) rotateY(40deg);
+    }
+
+    .flower__grass--1 {
+      animation: moving-grass 3.5s ease-in-out infinite;
+    }
+
+    .flower__grass--2 {
+      left: 2vmin;
+      bottom: 10vmin;
+      transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+      opacity: 0.8;
+      z-index: 0;
+      animation: moving-grass--2 3s ease-in-out infinite;
+    }
+
+    .flower__grass--top {
+      width: 7vmin;
+      height: 10vmin;
+      border-top-right-radius: 100%;
+      border-right: var(--line-w) solid var(--c);
+      transform-origin: bottom center;
+      transform: rotate(-2deg);
+    }
+
+    .flower__grass--bottom {
+      margin-top: -2px;
+      width: var(--line-w);
+      height: 25vmin;
+      background-image: linear-gradient(to top, transparent, var(--c));
+    }
+
+    .flower__grass__leaf {
+      --size: 10vmin;
+      position: absolute;
+      width: calc(var(--size) * 2.1);
+      height: var(--size);
+      border-top-left-radius: var(--size);
+      border-top-right-radius: var(--size);
+      background-image: linear-gradient(to top, transparent, transparent 30%, var(--c));
+      z-index: 100;
+    }
+
+    .flower__grass__leaf--1 {
+      top: -6%;
+      left: 30%;
+      --size: 6vmin;
+      transform: rotate(-20deg);
+      animation: growing-grass-ans--1 2s 2.6s backwards;
+    }
+
+    .flower__grass__leaf--2 {
+      top: -5%;
+      left: -110%;
+      --size: 6vmin;
+      transform: rotate(10deg);
+      animation: growing-grass-ans--2 2s 2.4s linear backwards;
+    }
+
+    .flower__grass__leaf--3 {
+      top: 5%;
+      left: 60%;
+      --size: 8vmin;
+      transform: rotate(-18deg) rotateX(-20deg);
+      animation: growing-grass-ans--3 2s 2.2s linear backwards;
+    }
+
+    .flower__grass__leaf--4 {
+      top: 6%;
+      left: -135%;
+      --size: 8vmin;
+      transform: rotate(2deg);
+      animation: growing-grass-ans--4 2s 2.0s linear backwards;
+    }
+
+    .flower__grass__leaf--5 {
+      top: 20%;
+      left: 60%;
+      --size: 10vmin;
+      transform: rotate(-24deg) rotateX(-20deg);
+      animation: growing-grass-ans--5 2s 1.8s linear backwards;
+    }
+
+    .flower__grass__leaf--6 {
+      top: 22%;
+      left: -180%;
+      --size: 10vmin;
+      transform: rotate(10deg);
+      animation: growing-grass-ans--6 2s 1.6s linear backwards;
+    }
+
+    .flower__grass__leaf--7 {
+      top: 39%;
+      left: 70%;
+      --size: 10vmin;
+      transform: rotate(-10deg);
+      animation: growing-grass-ans--7 2s 1.4s linear backwards;
+    }
+
+    .flower__grass__leaf--8 {
+      top: 40%;
+      left: -215%;
+      --size: 11vmin;
+      transform: rotate(10deg);
+      animation: growing-grass-ans--8 2s 1.2s linear backwards;
+    }
+
+    .flower__grass__overlay {
+      position: absolute;
+      top: -10%;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(253, 228, 239, 0.25);
+      filter: blur(1.5vmin);
+      z-index: 100;
+    }
+
+    /* ── Long g-right leaf ── */
+    .flower__g-long {
+      --w: 2vmin;
+      --h: 6vmin;
+      --c: var(--stem);
+      position: absolute;
+      bottom: 10vmin;
+      left: -3vmin;
+      transform-origin: bottom center;
+      transform: rotate(-30deg) rotateY(-20deg);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      animation: flower-g-long-ans 4.5s ease-in-out infinite;
+    }
+
+    .flower__g-long__top {
+      top: calc(var(--h) * -1);
+      width: calc(var(--w) + 1vmin);
+      height: var(--h);
+      border-top-right-radius: 100%;
+      border-right: 0.7vmin solid var(--c);
+      transform: translate(-0.7vmin, 1vmin);
+    }
+
+    .flower__g-long__bottom {
+      width: var(--w);
+      height: 50vmin;
+      transform-origin: bottom center;
+      background-image: linear-gradient(to top, transparent 30%, var(--c));
+      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.15);
+      clip-path: polygon(35% 0, 65% 1%, 100% 100%, 0% 100%);
+    }
+
+    .flower__g-right {
+      position: absolute;
+      bottom: 6vmin;
+      left: -2vmin;
+      transform-origin: bottom left;
+      transform: rotate(20deg);
+    }
+
+    .flower__g-right .leaf {
+      width: 30vmin;
+      height: 50vmin;
+      border-top-left-radius: 100%;
+      border-left: 2vmin solid var(--stem-3);
+      background-image: linear-gradient(to bottom, transparent, var(--dark-color) 60%);
+      -webkit-mask-image: linear-gradient(to top, transparent 30%, var(--stem-3) 60%);
+      mask-image: linear-gradient(to top, transparent 30%, var(--stem-3) 60%);
+    }
+
+    .flower__g-right--1 {
+      animation: flower-g-right-ans 4s ease-in-out infinite;
+    }
+
+    .flower__g-right--2 {
+      left: 5vmin;
+      transform: rotateY(-180deg);
+      animation: flower-g-right-ans--2 5s ease-in-out infinite;
+    }
+
+    .flower__g-right--2 .leaf {
+      height: 75vmin;
+      filter: blur(0.3vmin);
+      opacity: 0.8;
+    }
+
+    .flower__g-front {
+      position: absolute;
+      bottom: 6vmin;
+      left: 2.5vmin;
+      z-index: 100;
+      transform-origin: bottom center;
+      transform: rotate(-28deg) rotateY(30deg) scale(1.04);
+      animation: flower__g-front-ans 3.5s ease-in-out infinite;
+    }
+
+    .flower__g-front__line {
+      width: 0.3vmin;
+      height: 20vmin;
+      background-image: linear-gradient(to top, transparent, var(--stem-3), transparent 100%);
+      position: relative;
+    }
+
+    .flower__g-front__leaf-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: bottom left;
+      transform: rotate(10deg);
+    }
+
+    .flower__g-front__leaf-wrapper:nth-child(even) {
+      left: 0;
+      transform: rotateY(-180deg) rotate(5deg);
+      animation: flower__g-front__leaf-left-ans 1s ease-in backwards;
+    }
+
+    .flower__g-front__leaf-wrapper:nth-child(odd) {
+      animation: flower__g-front__leaf-ans 1s ease-in backwards;
+    }
+
+    .flower__g-front__leaf-wrapper--1 {
+      top: -8vmin;
+      transform: scale(0.7);
+      animation: flower__g-front__leaf-ans 1s 5.5s ease-in backwards !important;
+    }
+
+    .flower__g-front__leaf-wrapper--2 {
+      top: -8vmin;
+      transform: rotateY(-180deg) scale(0.7) !important;
+      animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important;
+    }
+
+    .flower__g-front__leaf-wrapper--3 {
+      top: -3vmin;
+      animation: flower__g-front__leaf-ans 1s 4.6s ease-in backwards;
+    }
+
+    .flower__g-front__leaf-wrapper--4 {
+      top: -3vmin;
+      transform: rotateY(-180deg) scale(0.9) !important;
+      animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important;
+    }
+
+    .flower__g-front__leaf-wrapper--5,
+    .flower__g-front__leaf-wrapper--6 {
+      top: 2vmin;
+    }
+
+    .flower__g-front__leaf-wrapper--7,
+    .flower__g-front__leaf-wrapper--8 {
+      top: 6.5vmin;
+    }
+
+    .flower__g-front__leaf-wrapper--2 {
+      animation-delay: 5.2s !important;
+    }
+
+    .flower__g-front__leaf-wrapper--3 {
+      animation-delay: 4.9s !important;
+    }
+
+    .flower__g-front__leaf-wrapper--5 {
+      animation-delay: 4.3s !important;
+    }
+
+    .flower__g-front__leaf-wrapper--6 {
+      animation-delay: 4.1s !important;
+    }
+
+    .flower__g-front__leaf-wrapper--7 {
+      animation-delay: 3.8s !important;
+    }
+
+    .flower__g-front__leaf-wrapper--8 {
+      animation-delay: 3.5s !important;
+    }
+
+    .flower__g-front__leaf {
+      width: 10vmin;
+      height: 10vmin;
+      border-radius: 100% 0% 0% 100% / 100% 100% 0% 0%;
+      box-shadow: inset 0 2px 1vmin hsla(130, 50%, 40%, 0.2);
+      background-image:
+        linear-gradient(to bottom left, transparent, var(--dark-color)),
+        linear-gradient(to bottom right, var(--stem) 50%, transparent 50%);
+      -webkit-mask-image: linear-gradient(to bottom right, var(--stem) 50%, transparent 50%);
+      mask-image: linear-gradient(to bottom right, var(--stem) 50%, transparent 50%);
+    }
+
+    .flower__g-fr {
+      position: absolute;
+      bottom: -4vmin;
+      left: 0;
+      transform-origin: bottom left;
+      z-index: 10;
+      animation: flower__g-fr-ans 3.5s ease-in-out infinite;
+    }
+
+    .flower__g-fr .leaf {
+      width: 30vmin;
+      height: 50vmin;
+      border-top-left-radius: 100%;
+      border-left: 2vmin solid var(--stem-3);
+      -webkit-mask-image: linear-gradient(to top, transparent 25%, var(--stem-3) 50%);
+      position: relative;
+      z-index: 1;
+    }
+
+    .flower__g-fr__leaf {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 10vmin;
+      height: 10vmin;
+      border-radius: 100% 0% 0% 100% / 100% 100% 0% 0%;
+      box-shadow: inset 0 2px 1vmin hsla(130, 60%, 35%, 0.2);
+      background-image:
+        linear-gradient(to bottom left, transparent, var(--dark-color) 98%),
+        linear-gradient(to bottom right, var(--stem-2) 45%, transparent 50%);
+      -webkit-mask-image: linear-gradient(135deg, var(--stem-3) 40%, transparent 50%);
+    }
+
+    .flower__g-fr__leaf--1 {
+      left: 20vmin;
+      top: 0;
+      transform: rotate(45deg);
+      animation: flower__g-fr-leaft-ans-1 0.5s 5.2s linear backwards;
+    }
+
+    .flower__g-fr__leaf--2 {
+      left: 12vmin;
+      top: -7vmin;
+      transform: rotate(25deg) rotateY(-180deg);
+      animation: flower__g-fr-leaft-ans-6 0.5s 5.0s linear backwards;
+    }
+
+    .flower__g-fr__leaf--3 {
+      left: 15vmin;
+      top: 6vmin;
+      transform: rotate(55deg);
+      animation: flower__g-fr-leaft-ans-5 0.5s 4.8s linear backwards;
+    }
+
+    .flower__g-fr__leaf--4 {
+      left: 6vmin;
+      top: -2vmin;
+      transform: rotate(25deg) rotateY(-180deg);
+      animation: flower__g-fr-leaft-ans-6 0.5s 4.6s linear backwards;
+    }
+
+    .flower__g-fr__leaf--5 {
+      left: 10vmin;
+      top: 14vmin;
+      transform: rotate(55deg);
+      animation: flower__g-fr-leaft-ans-5 0.5s 4.4s linear backwards;
+    }
+
+    .flower__g-fr__leaf--6 {
+      left: 0;
+      top: 6vmin;
+      transform: rotate(25deg) rotateY(-180deg);
+      animation: flower__g-fr-leaft-ans-6 0.5s 4.2s linear backwards;
+    }
+
+    .flower__g-fr__leaf--7 {
+      left: 5vmin;
+      top: 22vmin;
+      transform: rotate(45deg);
+      animation: flower__g-fr-leaft-ans-7 0.5s 4.0s linear backwards;
+    }
+
+    .flower__g-fr__leaf--8 {
+      left: -4vmin;
+      top: 15vmin;
+      transform: rotate(15deg) rotateY(-180deg);
+      animation: flower__g-fr-leaft-ans-8 0.5s 3.8s linear backwards;
+    }
+
+    /* ── Long background leaves ── */
+    .long-g {
+      position: absolute;
+      bottom: 25vmin;
+      left: -42vmin;
+      transform-origin: bottom left;
+    }
+
+    .long-g--1 {
+      bottom: 0;
+      transform: scale(0.8) rotate(-5deg);
+    }
+
+    .long-g--2 {
+      bottom: -3vmin;
+      left: -35vmin;
+      transform-origin: center;
+      transform: scale(0.6) rotateX(60deg);
+    }
+
+    .long-g--3 {
+      bottom: -3vmin;
+      left: -17vmin;
+      transform-origin: center;
+      transform: scale(0.6) rotateX(60deg);
+    }
+
+    .long-g--4 {
+      left: 25vmin;
+      bottom: -3vmin;
+      transform-origin: center;
+      transform: scale(0.6) rotateX(60deg);
+    }
+
+    .long-g--5 {
+      left: 42vmin;
+      bottom: 0;
+      transform: scale(0.8) rotate(2deg);
+    }
+
+    .long-g--6 {
+      left: 0;
+      bottom: -20vmin;
+      z-index: 100;
+      filter: blur(0.3vmin);
+      transform: scale(0.8) rotate(2deg);
+    }
+
+    .long-g--7 {
+      left: 35vmin;
+      bottom: 20vmin;
+      z-index: -1;
+      filter: blur(0.3vmin);
+      transform: scale(0.6) rotate(2deg);
+      opacity: 0.7;
+    }
+
+    .long-g--1 .leaf--1 {
+      --w: 5vmin;
+      --h: 60vmin;
+      left: -2vmin;
+      transform: rotate(3deg) rotateY(-180deg);
+    }
+
+    .long-g--1 .leaf {
+      -webkit-mask-image: linear-gradient(to top, transparent 40%, var(--stem-3) 80%) !important;
+    }
+
+    .long-g--2 .leaf,
+    .long-g--3 .leaf {
+      -webkit-mask-image: linear-gradient(to top, transparent 50%, var(--stem-3) 80%) !important;
+    }
+
+    .long-g--2 .leaf--1,
+    .long-g--3 .leaf--1 {
+      left: -1vmin;
+      transform: rotateY(-180deg);
+    }
+
+    .long-g--4 .leaf {
+      -webkit-mask-image: linear-gradient(to top, transparent 50%, var(--stem-3) 80%) !important;
+    }
+
+    .long-g .leaf {
+      --w: 15vmin;
+      --h: 40vmin;
+      --c: #3a9a38;
+      position: absolute;
+      bottom: 0;
+      width: var(--w);
+      height: var(--h);
+      border-top-left-radius: 100%;
+      border-left: 2vmin solid var(--c);
+      -webkit-mask-image: linear-gradient(to top, transparent 20%, var(--dark-color));
+      mask-image: linear-gradient(to top, transparent 20%, var(--dark-color));
+      transform-origin: bottom center;
+    }
+
+    .long-g .leaf--0 {
+      left: 2vmin;
+      animation: leaf-ans-1 6s ease-in-out infinite;
+    }
+
+    .long-g .leaf--1 {
+      --w: 5vmin;
+      --h: 60vmin;
+      animation: leaf-ans-1 6s ease-in-out infinite;
+    }
+
+    .long-g .leaf--2 {
+      --w: 10vmin;
+      --h: 40vmin;
+      left: -0.5vmin;
+      bottom: 5vmin;
+      transform-origin: bottom left;
+      transform: rotateY(-180deg);
+      animation: leaf-ans-2 5s ease-in-out infinite;
+    }
+
+    .long-g .leaf--3 {
+      --w: 5vmin;
+      --h: 30vmin;
+      left: -1vmin;
+      bottom: 3.2vmin;
+      transform-origin: bottom left;
+      transform: rotate(-10deg) rotateY(-180deg);
+      animation: leaf-ans-3 5s ease-in-out infinite;
+    }
+
+    /* ── Baby's Breath (Gypsophila) ── */
+    .babys-breath-wrap {
+      position: absolute;
+      z-index: 15;
+      transform-origin: bottom center;
+    }
+
+    .babys-breath-wrap--1 {
+      bottom: 10vmin;
+      left: -30vmin;
+      animation: bb-sway-1 3.2s ease-in-out infinite;
+    }
+
+    .babys-breath-wrap--2 {
+      bottom: 8vmin;
+      left: 18vmin;
+      animation: bb-sway-2 3.8s ease-in-out infinite;
+    }
+
+    .babys-breath-wrap--3 {
+      bottom: 5vmin;
+      left: -14vmin;
+      animation: bb-sway-1 4.5s ease-in-out infinite;
+      opacity: 0.85;
+    }
+
+    .babys-breath-wrap--4 {
+      bottom: 12vmin;
+      left: 34vmin;
+      animation: bb-sway-2 3.0s ease-in-out infinite;
+      opacity: 0.75;
+    }
+
+    @keyframes bb-sway-1 {
+
+      0%,
+      100% {
+        transform: rotate(-2deg);
+      }
+
+      50% {
+        transform: rotate(2deg);
+      }
+    }
+
+    @keyframes bb-sway-2 {
+
+      0%,
+      100% {
+        transform: rotate(1.5deg);
+      }
+
+      50% {
+        transform: rotate(-2.5deg);
+      }
+    }
+
+    /* ── Grow / animation helpers ── */
+    .grow-ans {
+      animation: grow-ans 2s var(--d) backwards;
+    }
+
+    .growing-grass {
+      animation: growing-grass-ans 1s 2s backwards;
+    }
+
+    /* ── KEYFRAMES ── */
+    @keyframes grow-ans {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+    }
+
+    @keyframes growing-grass-ans {
+      0% {
+        transform: scale(0);
+      }
+    }
+
+    @keyframes light-ans {
+      0% {
+        opacity: 0;
+        transform: translateY(0);
+      }
+
+      25% {
+        opacity: 1;
+        transform: translateY(-5vmin) translateX(-2vmin);
+      }
+
+      50% {
+        opacity: 1;
+        transform: translateY(-15vmin) translateX(2vmin);
+        filter: blur(0.2vmin);
+      }
+
+      75% {
+        transform: translateY(-20vmin) translateX(-2vmin);
+        filter: blur(0.2vmin);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-30vmin);
+        filter: blur(1vmin);
+      }
+    }
+
+    @keyframes moving-flower-1 {
+      0% {
+        transform: rotate(2deg);
+      }
+
+      25% {
+        transform: rotate(0.5deg);
+      }
+
+      50% {
+        transform: rotate(-2deg);
+      }
+
+      75% {
+        transform: rotate(-0.5deg);
+      }
+
+      100% {
+        transform: rotate(2deg);
+      }
+    }
+
+    @keyframes moving-flower-2 {
+      0% {
+        transform: rotate(18deg);
+      }
+
+      25% {
+        transform: rotate(17deg);
+      }
+
+      50% {
+        transform: rotate(14deg);
+      }
+
+      75% {
+        transform: rotate(15deg);
+      }
+
+      100% {
+        transform: rotate(18deg);
+      }
+    }
+
+    @keyframes moving-flower-3 {
+      0% {
+        transform: rotate(-18deg);
+      }
+
+      25% {
+        transform: rotate(-18.5deg);
+      }
+
+      50% {
+        transform: rotate(-20deg) rotateY(-10deg);
+      }
+
+      75% {
+        transform: rotate(-19deg) rotateY(-5deg);
+      }
+
+      100% {
+        transform: rotate(-18deg);
+      }
+    }
+
+    @keyframes blooming-leaf-right {
+      0% {
+        transform-origin: left;
+        transform: rotate(70deg) rotateY(30deg) scale(0);
+      }
+    }
+
+    @keyframes blooming-leaf-left {
+      0% {
+        transform-origin: right;
+        transform: rotate(-70deg) rotateY(30deg) scale(0);
+      }
+    }
+
+    @keyframes grow-flower-tree {
+      0% {
+        height: 0;
+        border-radius: 1vmin;
+      }
+    }
+
+    @keyframes blooming-flower {
+      0% {
+        transform: scale(0);
+      }
+    }
+
+    @keyframes moving-grass {
+      0% {
+        transform: rotate(-48deg) rotateY(40deg);
+      }
+
+      25% {
+        transform: rotate(-48.5deg) rotateY(40deg);
+      }
+
+      50% {
+        transform: rotate(-50deg) rotateY(40deg);
+      }
+
+      75% {
+        transform: rotate(-49.5deg) rotateY(40deg);
+      }
+
+      100% {
+        transform: rotate(-48deg) rotateY(40deg);
+      }
+    }
+
+    @keyframes moving-grass--2 {
+      0% {
+        transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+      }
+
+      25% {
+        transform: scale(0.5) rotate(76deg) rotateX(10deg) rotateY(-200deg);
+      }
+
+      50% {
+        transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg);
+      }
+
+      75% {
+        transform: scale(0.5) rotate(78deg) rotateX(10deg) rotateY(-200deg);
+      }
+
+      100% {
+        transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+      }
+    }
+
+    @keyframes flower-g-long-ans {
+
+      0%,
+      100% {
+        transform: rotate(-30deg) rotateY(-20deg);
+      }
+
+      50% {
+        transform: rotate(-32deg) rotateY(-20deg);
+      }
+    }
+
+    @keyframes flower-g-right-ans {
+
+      0%,
+      100% {
+        transform: rotate(20deg);
+      }
+
+      50% {
+        transform: rotate(24deg) rotateX(-20deg);
+      }
+    }
+
+    @keyframes flower-g-right-ans--2 {
+
+      0%,
+      100% {
+        transform: rotateY(-180deg) rotate(0deg) rotateX(-20deg);
+      }
+
+      50% {
+        transform: rotateY(-180deg) rotate(6deg) rotateX(-20deg);
+      }
+    }
+
+    @keyframes flower__g-front-ans {
+
+      0%,
+      100% {
+        transform: rotate(-28deg) rotateY(30deg) scale(1.04);
+      }
+
+      50% {
+        transform: rotate(-35deg) rotateY(40deg) scale(1.04);
+      }
+    }
+
+    @keyframes flower__g-front__leaf-ans {
+      0% {
+        transform: rotate(10deg) scale(0);
+      }
+    }
+
+    @keyframes flower__g-front__leaf-left-ans {
+      0% {
+        transform: rotateY(-180deg) rotate(5deg) scale(0);
+      }
+    }
+
+    @keyframes flower__g-front__leaf-left-ans-2 {
+      0% {
+        transform: rotateY(-180deg) scale(0);
+      }
+    }
+
+    @keyframes flower__g-fr-ans {
+
+      0%,
+      100% {
+        transform: rotate(2deg);
+      }
+
+      50% {
+        transform: rotate(4deg);
+      }
+    }
+
+    @keyframes flower__g-fr-leaft-ans-1 {
+      0% {
+        transform-origin: left;
+        transform: rotate(45deg) scale(0);
+      }
+    }
+
+    @keyframes flower__g-fr-leaft-ans-5 {
+      0% {
+        transform-origin: left;
+        transform: rotate(55deg) scale(0);
+      }
+    }
+
+    @keyframes flower__g-fr-leaft-ans-6 {
+      0% {
+        transform-origin: right;
+        transform: rotate(25deg) rotateY(-180deg) scale(0);
+      }
+    }
+
+    @keyframes flower__g-fr-leaft-ans-7 {
+      0% {
+        transform-origin: left;
+        transform: rotate(45deg) scale(0);
+      }
+    }
+
+    @keyframes flower__g-fr-leaft-ans-8 {
+      0% {
+        transform-origin: right;
+        transform: rotate(15deg) rotateY(-180deg) scale(0);
+      }
+    }
+
+    @keyframes leaf-ans-1 {
+      0% {
+        transform: rotate(-5deg) scale(1);
+      }
+
+      25% {
+        transform: rotate(-1deg) scale(1.03);
+      }
+
+      50% {
+        transform: rotate(5deg) scale(1.06);
+      }
+
+      75% {
+        transform: rotate(1deg) scale(1.03);
+      }
+
+      100% {
+        transform: rotate(-5deg) scale(1);
+      }
+    }
+
+    @keyframes leaf-ans-2 {
+      0% {
+        transform: rotateY(-180deg) rotate(5deg);
+      }
+
+      25% {
+        transform: rotateY(-180deg) rotate(3deg) scale(1.04);
+      }
+
+      50% {
+        transform: rotateY(-180deg) rotate(0deg) scale(1.07);
+      }
+
+      75% {
+        transform: rotateY(-180deg) rotate(2deg) scale(1.04);
+      }
+
+      100% {
+        transform: rotateY(-180deg) rotate(5deg);
+      }
+    }
+
+    @keyframes leaf-ans-3 {
+      0% {
+        transform: rotate(-10deg) rotateY(-180deg);
+      }
+
+      25% {
+        transform: rotate(-13deg) rotateY(-180deg);
+      }
+
+      50% {
+        transform: rotate(-20deg) rotateY(-180deg);
+      }
+
+      75% {
+        transform: rotate(-16deg) rotateY(-180deg);
+      }
+
+      100% {
+        transform: rotate(-10deg) rotateY(-180deg);
+      }
+    }
+
+    @keyframes growing-grass-ans--1 {
+      0% {
+        transform-origin: bottom left;
+        transform: rotate(-20deg) scale(0);
+      }
+    }
+
+    @keyframes growing-grass-ans--2 {
+      0% {
+        transform-origin: bottom right;
+        transform: rotate(10deg) scale(0);
+      }
+    }
+
+    @keyframes growing-grass-ans--3 {
+      0% {
+        transform-origin: bottom left;
+        transform: rotate(-18deg) rotateX(-20deg) scale(0);
+      }
+    }
+
+    @keyframes growing-grass-ans--4 {
+      0% {
+        transform-origin: bottom right;
+        transform: rotate(2deg) scale(0);
+      }
+    }
+
+    @keyframes growing-grass-ans--5 {
+      0% {
+        transform-origin: bottom left;
+        transform: rotate(-24deg) rotateX(-20deg) scale(0);
+      }
+    }
+
+    @keyframes growing-grass-ans--6 {
+      0% {
+        transform-origin: bottom right;
+        transform: rotate(10deg) scale(0);
+      }
+    }
+
+    @keyframes growing-grass-ans--7 {
+      0% {
+        transform-origin: bottom left;
+        transform: rotate(-10deg) scale(0);
+      }
+    }
+
+    @keyframes growing-grass-ans--8 {
+      0% {
+        transform-origin: bottom right;
+        transform: rotate(10deg) scale(0);
+      }
+    }
+
+    /* ── Love text ── */
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600&family=Dancing+Script:wght@500;700&display=swap');
+
+    .love-text {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 200;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4em;
+      /* push upward so text sits above center (above flowers) */
+      margin-top: -18vmin;
+    }
+
+    .love-text__line {
+      display: block;
+      opacity: 0;
+    }
+
+    .love-text__line--1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3.5vmin, 2.2rem);
+      color: #c0416a;
+      letter-spacing: 0.08em;
+      text-shadow:
+        0 0 30px rgba(255, 182, 210, 0.9),
+        0 2px 8px rgba(180, 50, 90, 0.18);
+      animation: text-fade-in 2s 1.8s ease forwards;
+    }
+
+    .love-text__line--2 {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 8vmin, 5rem);
+      color: #b0305a;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-shadow:
+        0 0 40px rgba(255, 180, 210, 0.95),
+        0 0 80px rgba(255, 150, 190, 0.5),
+        0 3px 12px rgba(160, 40, 80, 0.2);
+      animation: text-scale-in 1.8s 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        text-float 4s 4.4s ease-in-out infinite;
+    }
+
+    @keyframes text-fade-in {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes text-scale-in {
+      0% {
+        opacity: 0;
+        transform: scale(0.6) translateY(16px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes text-float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    /* ── Paused state ── */
+    .not-loaded * {
+      animation-play-state: paused !important;
+    }
+
+    /* ── Mobile responsive ── */
+    @media (max-width: 768px) {
+      .flowers {
+        transform: scale(0.65);
+        transform-origin: bottom center;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .flowers {
+        transform: scale(0.48);
+        transform-origin: bottom center;
+      }
+
+      .petal {
+        width: 2vmin !important;
+        height: 2.5vmin !important;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .flowers {
+        transform: scale(0.38);
+        transform-origin: bottom center;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .flowers {
+        transform: scale(0.32);
+        transform-origin: bottom center;
+      }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .flowers {
+        transform: scale(0.45);
+        transform-origin: bottom center;
+      }
+    }
+  </style>
+</head>
+
+<body class="not-loaded">
+
+  <!-- Sky -->
+  <div class="night"></div>
+
+  <!-- Animated text -->
+  <div class="love-text">
+    <span class="love-text__line love-text__line--1">to my dearest love,</span>
+    <span class="love-text__line love-text__line--2">Stephany</span>
+  </div>
+
+  <!-- Falling petals -->
+  <div class="petal petal--1"></div>
+  <div class="petal petal--2"></div>
+  <div class="petal petal--3"></div>
+  <div class="petal petal--4"></div>
+  <div class="petal petal--5"></div>
+  <div class="petal petal--6"></div>
+  <div class="petal petal--7"></div>
+  <div class="petal petal--8"></div>
+  <div class="petal petal--9"></div>
+  <div class="petal petal--10"></div>
+  <div class="petal petal--11"></div>
+  <div class="petal petal--12"></div>
+
+  <div class="flowers">
+
+    <!-- ═══════════════════════════
+         FLOWER 1 – WHITE TULIP (center)
+    ═══════════════════════════ -->
+    <div class="flower flower--1">
+      <div class="flower__leafs flower__leafs--1">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+        <div class="flower__line__leaf flower__line__leaf--5"></div>
+        <div class="flower__line__leaf flower__line__leaf--6"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         FLOWER 2 – PINK ROSE (right)
+    ═══════════════════════════ -->
+    <div class="flower flower--2">
+      <div class="flower__leafs flower__leafs--2">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         FLOWER 3 – WHITE TULIP (left)
+    ═══════════════════════════ -->
+    <div class="flower flower--3">
+      <div class="flower__leafs flower__leafs--3">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         FLOWER 4 – WHITE TULIP (far left)
+    ═══════════════════════════ -->
+    <div class="flower flower--4">
+      <div class="flower__leafs">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         FLOWER 5 – PINK ROSE (left-center)
+    ═══════════════════════════ -->
+    <div class="flower flower--5">
+      <div class="flower__leafs">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         FLOWER 6 – WHITE TULIP (slightly left)
+    ═══════════════════════════ -->
+    <div class="flower flower--6">
+      <div class="flower__leafs">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         FLOWER 7 – PINK ROSE (slightly right)
+    ═══════════════════════════ -->
+    <div class="flower flower--7">
+      <div class="flower__leafs">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         FLOWER 8 – WHITE TULIP (right-center)
+    ═══════════════════════════ -->
+    <div class="flower flower--8">
+      <div class="flower__leafs">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         FLOWER 9 – PINK ROSE (far right)
+    ═══════════════════════════ -->
+    <div class="flower flower--9">
+      <div class="flower__leafs">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         FLOWER 10 – WHITE TULIP (far right bg)
+    ═══════════════════════════ -->
+    <div class="flower flower--10">
+      <div class="flower__leafs">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         FLOWER 11 – PINK ROSE (far left bg)
+    ═══════════════════════════ -->
+    <div class="flower flower--11">
+      <div class="flower__leafs">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         FLOWER 12 – WHITE TULIP (extra far left bg)
+    ═══════════════════════════ -->
+    <div class="flower flower--12">
+      <div class="flower__leafs">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+      </div>
+    </div>
+
+    <!-- Long center grass blade -->
+    <div class="grow-ans" style="--d:1.2s">
+      <div class="flower__g-long">
+        <div class="flower__g-long__top"></div>
+        <div class="flower__g-long__bottom"></div>
+      </div>
+    </div>
+
+    <!-- Grass tufts -->
+    <div class="growing-grass">
+      <div class="flower__grass flower__grass--1">
+        <div class="flower__grass--top"></div>
+        <div class="flower__grass--bottom"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+        <div class="flower__grass__overlay"></div>
+      </div>
+    </div>
+    <div class="growing-grass">
+      <div class="flower__grass flower__grass--2">
+        <div class="flower__grass--top"></div>
+        <div class="flower__grass--bottom"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+        <div class="flower__grass__overlay"></div>
+      </div>
+    </div>
+
+    <!-- Side leaves -->
+    <div class="grow-ans" style="--d:2.4s">
+      <div class="flower__g-right flower__g-right--1">
+        <div class="leaf"></div>
+      </div>
+    </div>
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flower__g-right flower__g-right--2">
+        <div class="leaf"></div>
+      </div>
+    </div>
+
+    <!-- Front foliage -->
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flower__g-front">
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__line"></div>
+      </div>
+    </div>
+
+    <!-- Far right frond -->
+    <div class="grow-ans" style="--d:3.2s">
+      <div class="flower__g-fr">
+        <div class="leaf"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
+      </div>
+    </div>
+
+    <!-- Background long leaves -->
+    <div class="long-g long-g--0">
+      <div class="grow-ans" style="--d:3.0s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:2.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+    <div class="long-g long-g--1">
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.8s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.0s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+    <div class="long-g long-g--2">
+      <div class="grow-ans" style="--d:4.0s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+    <div class="long-g long-g--3">
+      <div class="grow-ans" style="--d:4.0s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.0s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+    <div class="long-g long-g--4">
+      <div class="grow-ans" style="--d:4.0s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.0s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+    <div class="long-g long-g--5">
+      <div class="grow-ans" style="--d:4.0s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.0s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+    <div class="long-g long-g--6">
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.4s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.6s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.8s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+    <div class="long-g long-g--7">
+      <div class="grow-ans" style="--d:3.0s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.5s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════
+         BABY'S BREATH (Gypsophila)
+         4 sprigs at different positions
+    ═══════════════════════════ -->
+
+    <!-- Sprig 1 – left side, tall -->
+    <div class="grow-ans babys-breath-wrap babys-breath-wrap--1" style="--d:3.5s">
+      <svg viewBox="0 0 100 200" width="14vmin" height="28vmin" overflow="visible">
+        <!-- main stem -->
+        <line x1="50" y1="200" x2="50" y2="55" stroke="#5aaa5a" stroke-width="2.5" stroke-linecap="round" />
+        <!-- level A branches -->
+        <line x1="50" y1="110" x2="22" y2="85" stroke="#5aaa5a" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="50" y1="110" x2="78" y2="85" stroke="#5aaa5a" stroke-width="1.8" stroke-linecap="round" />
+        <!-- level A sub-branches -->
+        <line x1="22" y1="85" x2="10" y2="68" stroke="#5aaa5a" stroke-width="1.2" stroke-linecap="round" />
+        <line x1="22" y1="85" x2="30" y2="65" stroke="#5aaa5a" stroke-width="1.2" stroke-linecap="round" />
+        <line x1="78" y1="85" x2="68" y2="65" stroke="#5aaa5a" stroke-width="1.2" stroke-linecap="round" />
+        <line x1="78" y1="85" x2="90" y2="68" stroke="#5aaa5a" stroke-width="1.2" stroke-linecap="round" />
+        <!-- level B branches -->
+        <line x1="50" y1="80" x2="35" y2="60" stroke="#5aaa5a" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="50" y1="80" x2="65" y2="60" stroke="#5aaa5a" stroke-width="1.5" stroke-linecap="round" />
+        <!-- level B sub-branches -->
+        <line x1="35" y1="60" x2="28" y2="46" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <line x1="35" y1="60" x2="40" y2="44" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <line x1="65" y1="60" x2="60" y2="44" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <line x1="65" y1="60" x2="72" y2="46" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <!-- top -->
+        <line x1="50" y1="60" x2="44" y2="40" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <line x1="50" y1="60" x2="56" y2="40" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <line x1="50" y1="55" x2="50" y2="35" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <!-- tiny flowers -->
+        <circle cx="10" cy="68" r="4" fill="white" opacity="0.95" />
+        <circle cx="30" cy="65" r="4" fill="white" opacity="0.95" />
+        <circle cx="68" cy="65" r="4" fill="white" opacity="0.95" />
+        <circle cx="90" cy="68" r="4" fill="white" opacity="0.95" />
+        <circle cx="28" cy="46" r="3.5" fill="white" opacity="0.95" />
+        <circle cx="40" cy="44" r="3.5" fill="white" opacity="0.95" />
+        <circle cx="60" cy="44" r="3.5" fill="white" opacity="0.95" />
+        <circle cx="72" cy="46" r="3.5" fill="white" opacity="0.95" />
+        <circle cx="44" cy="40" r="3" fill="white" opacity="0.95" />
+        <circle cx="56" cy="40" r="3" fill="white" opacity="0.95" />
+        <circle cx="50" cy="35" r="3" fill="white" opacity="0.95" />
+        <!-- golden centers -->
+        <circle cx="10" cy="68" r="1.8" fill="#ffd060" />
+        <circle cx="30" cy="65" r="1.8" fill="#ffd060" />
+        <circle cx="68" cy="65" r="1.8" fill="#ffd060" />
+        <circle cx="90" cy="68" r="1.8" fill="#ffd060" />
+        <circle cx="28" cy="46" r="1.5" fill="#ffd060" />
+        <circle cx="40" cy="44" r="1.5" fill="#ffd060" />
+        <circle cx="60" cy="44" r="1.5" fill="#ffd060" />
+        <circle cx="72" cy="46" r="1.5" fill="#ffd060" />
+        <circle cx="44" cy="40" r="1.3" fill="#ffd060" />
+        <circle cx="56" cy="40" r="1.3" fill="#ffd060" />
+        <circle cx="50" cy="35" r="1.3" fill="#ffd060" />
+      </svg>
+    </div>
+
+    <!-- Sprig 2 – right side -->
+    <div class="grow-ans babys-breath-wrap babys-breath-wrap--2" style="--d:4.0s">
+      <svg viewBox="0 0 80 160" width="12vmin" height="22vmin" overflow="visible">
+        <line x1="40" y1="160" x2="40" y2="50" stroke="#5aaa5a" stroke-width="2" stroke-linecap="round" />
+        <line x1="40" y1="90" x2="18" y2="68" stroke="#5aaa5a" stroke-width="1.6" stroke-linecap="round" />
+        <line x1="40" y1="90" x2="62" y2="68" stroke="#5aaa5a" stroke-width="1.6" stroke-linecap="round" />
+        <line x1="18" y1="68" x2="8" cy="52" stroke="#5aaa5a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="18" y1="68" x2="25" y2="50" stroke="#5aaa5a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="62" y1="68" x2="55" y2="50" stroke="#5aaa5a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="62" y1="68" x2="72" y2="52" stroke="#5aaa5a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="40" y1="68" x2="33" y2="48" stroke="#5aaa5a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="40" y1="68" x2="47" y2="48" stroke="#5aaa5a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="40" y1="52" x2="40" y2="35" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <circle cx="8" cy="52" r="3.5" fill="white" opacity="0.95" />
+        <circle cx="25" cy="50" r="3.5" fill="white" opacity="0.95" />
+        <circle cx="55" cy="50" r="3.5" fill="white" opacity="0.95" />
+        <circle cx="72" cy="52" r="3.5" fill="white" opacity="0.95" />
+        <circle cx="33" cy="48" r="3" fill="white" opacity="0.95" />
+        <circle cx="47" cy="48" r="3" fill="white" opacity="0.95" />
+        <circle cx="40" cy="35" r="3" fill="white" opacity="0.95" />
+        <circle cx="8" cy="52" r="1.5" fill="#ffd060" />
+        <circle cx="25" cy="50" r="1.5" fill="#ffd060" />
+        <circle cx="55" cy="50" r="1.5" fill="#ffd060" />
+        <circle cx="72" cy="52" r="1.5" fill="#ffd060" />
+        <circle cx="33" cy="48" r="1.3" fill="#ffd060" />
+        <circle cx="47" cy="48" r="1.3" fill="#ffd060" />
+        <circle cx="40" cy="35" r="1.3" fill="#ffd060" />
+      </svg>
+    </div>
+
+    <!-- Sprig 3 – small, near center -->
+    <div class="grow-ans babys-breath-wrap babys-breath-wrap--3" style="--d:4.8s">
+      <svg viewBox="0 0 70 130" width="10vmin" height="18vmin" overflow="visible">
+        <line x1="35" y1="130" x2="35" y2="45" stroke="#5aaa5a" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="35" y1="80" x2="15" y2="60" stroke="#5aaa5a" stroke-width="1.3" stroke-linecap="round" />
+        <line x1="35" y1="80" x2="55" y2="60" stroke="#5aaa5a" stroke-width="1.3" stroke-linecap="round" />
+        <line x1="15" y1="60" x2="6" y2="44" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <line x1="15" y1="60" x2="20" y2="42" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <line x1="55" y1="60" x2="50" y2="42" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <line x1="55" y1="60" x2="64" y2="44" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <line x1="35" y1="60" x2="30" y2="42" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <line x1="35" y1="60" x2="40" y2="42" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <circle cx="6" cy="44" r="3.2" fill="white" opacity="0.95" />
+        <circle cx="20" cy="42" r="3.2" fill="white" opacity="0.95" />
+        <circle cx="50" cy="42" r="3.2" fill="white" opacity="0.95" />
+        <circle cx="64" cy="44" r="3.2" fill="white" opacity="0.95" />
+        <circle cx="30" cy="42" r="2.8" fill="white" opacity="0.95" />
+        <circle cx="40" cy="42" r="2.8" fill="white" opacity="0.95" />
+        <circle cx="6" cy="44" r="1.3" fill="#ffd060" />
+        <circle cx="20" cy="42" r="1.3" fill="#ffd060" />
+        <circle cx="50" cy="42" r="1.3" fill="#ffd060" />
+        <circle cx="64" cy="44" r="1.3" fill="#ffd060" />
+        <circle cx="30" cy="42" r="1.2" fill="#ffd060" />
+        <circle cx="40" cy="42" r="1.2" fill="#ffd060" />
+      </svg>
+    </div>
+
+    <!-- Sprig 4 – far right, taller -->
+    <div class="grow-ans babys-breath-wrap babys-breath-wrap--4" style="--d:5.2s">
+      <svg viewBox="0 0 90 180" width="13vmin" height="24vmin" overflow="visible">
+        <line x1="45" y1="180" x2="45" y2="55" stroke="#5aaa5a" stroke-width="2" stroke-linecap="round" />
+        <line x1="45" y1="100" x2="20" y2="75" stroke="#5aaa5a" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="45" y1="100" x2="70" y2="75" stroke="#5aaa5a" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="20" y1="75" x2="8" y2="56" stroke="#5aaa5a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="20" y1="75" x2="28" y2="54" stroke="#5aaa5a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="70" y1="75" x2="62" y2="54" stroke="#5aaa5a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="70" y1="75" x2="82" y2="56" stroke="#5aaa5a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="45" y1="75" x2="38" y2="55" stroke="#5aaa5a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="45" y1="75" x2="52" y2="55" stroke="#5aaa5a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="45" y1="58" x2="40" y2="40" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <line x1="45" y1="58" x2="50" y2="40" stroke="#5aaa5a" stroke-width="1" stroke-linecap="round" />
+        <circle cx="8" cy="56" r="3.8" fill="white" opacity="0.95" />
+        <circle cx="28" cy="54" r="3.8" fill="white" opacity="0.95" />
+        <circle cx="62" cy="54" r="3.8" fill="white" opacity="0.95" />
+        <circle cx="82" cy="56" r="3.8" fill="white" opacity="0.95" />
+        <circle cx="38" cy="55" r="3.3" fill="white" opacity="0.95" />
+        <circle cx="52" cy="55" r="3.3" fill="white" opacity="0.95" />
+        <circle cx="40" cy="40" r="3" fill="white" opacity="0.95" />
+        <circle cx="50" cy="40" r="3" fill="white" opacity="0.95" />
+        <circle cx="8" cy="56" r="1.6" fill="#ffd060" />
+        <circle cx="28" cy="54" r="1.6" fill="#ffd060" />
+        <circle cx="62" cy="54" r="1.6" fill="#ffd060" />
+        <circle cx="82" cy="56" r="1.6" fill="#ffd060" />
+        <circle cx="38" cy="55" r="1.4" fill="#ffd060" />
+        <circle cx="52" cy="55" r="1.4" fill="#ffd060" />
+        <circle cx="40" cy="40" r="1.2" fill="#ffd060" />
+        <circle cx="50" cy="40" r="1.2" fill="#ffd060" />
+      </svg>
+    </div>
+
+  </div><!-- /flowers -->
+
+  <script>
+    onload = () => {
+      const c = setTimeout(() => {
+        document.body.classList.remove("not-loaded");
+        clearTimeout(c);
+      }, 1000);
+    };
+  </script>
+</body>
+
+</html>
